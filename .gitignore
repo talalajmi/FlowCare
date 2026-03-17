@@ -1,0 +1,30 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vscode/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+## NuGet
+*.nupkg
+**/packages/
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Environment
+.env
+appsettings.*.local.json
+
+## IDE
+.idea/
+*.swp
+*.sln.docstates

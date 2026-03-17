@@ -1,0 +1,784 @@
+{
+  "info": {
+    "name": "FlowCare API",
+    "description": "Rihal CodeStacker 2026 — Queue & Appointment Booking System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "Admin@123",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5002"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "List Branches",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/branches?page=1&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "branches"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "List Services by Branch",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/branches/br_muscat_001/services",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "List Available Slots",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/branches/br_muscat_001/slots?serviceTypeId=svc_mus_001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "branches",
+                "br_muscat_001",
+                "slots"
+              ],
+              "query": [
+                {
+                  "key": "serviceTypeId",
+                  "value": "svc_mus_001"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Queue Position",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/queue/br_muscat_001",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login (Customer)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "cust_ahmed",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Customer@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "username",
+                  "value": "new_customer",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "NewCust@123",
+                  "type": "text"
+                },
+                {
+                  "key": "fullName",
+                  "value": "New Customer",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "new@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+96899999999",
+                  "type": "text"
+                },
+                {
+                  "key": "idImage",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "Book Appointment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/appointments",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "cust_ahmed",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Customer@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "slotId",
+                  "value": "slot_fresh_mus_001",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List My Appointments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/appointments/mine",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "cust_ahmed",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Customer@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Appointment Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/appointments/appt_001",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "cust_ahmed",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Customer@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Appointment",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/appointments/appt_001/cancel",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "cust_ahmed",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Customer@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reschedule Appointment",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/appointments/appt_001/reschedule",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "cust_ahmed",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Customer@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"newSlotId\": \"slot_fresh_mus_002\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "item": [
+        {
+          "name": "List Appointments (Staff view)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/appointments",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "staff_muscat_1",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Staff@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Check-In Customer",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/appointments/appt_001/status",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "staff_muscat_1",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Staff@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"CHECKED_IN\"}"
+            }
+          }
+        },
+        {
+          "name": "Complete Appointment",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/appointments/appt_001/status",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "staff_muscat_1",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Staff@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"COMPLETED\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manager",
+      "item": [
+        {
+          "name": "Create Slot",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/slots",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "mgr_muscat",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Manager@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slots\": [{\n    \"branchId\": \"br_muscat_001\",\n    \"serviceTypeId\": \"svc_mus_001\",\n    \"staffId\": \"usr_staff_001\",\n    \"startAt\": \"2026-04-15T09:00:00+04:00\",\n    \"endAt\": \"2026-04-15T09:15:00+04:00\",\n    \"capacity\": 1\n  }]\n}"
+            }
+          }
+        },
+        {
+          "name": "Soft-Delete Slot",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/slots/slot_mus_007",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "mgr_muscat",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Manager@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Staff",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/staff",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "mgr_muscat",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Manager@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assign Staff to Services",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/staff/usr_staff_001/assign",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "mgr_muscat",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Manager@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"serviceTypeIds\": [\"svc_mus_001\", \"svc_mus_002\", \"svc_mus_003\"]}"
+            }
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/customers",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "mgr_muscat",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Manager@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "View Branch Audit Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/audit-logs",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "mgr_muscat",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Manager@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cross-Branch Access (should 403)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/slots",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "mgr_muscat",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Manager@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slots\": [{\n    \"branchId\": \"br_suhar_001\",\n    \"serviceTypeId\": \"svc_suh_001\",\n    \"startAt\": \"2026-04-15T09:00:00+04:00\",\n    \"endAt\": \"2026-04-15T09:15:00+04:00\",\n    \"capacity\": 1\n  }]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List All Appointments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/appointments",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Configure Retention Period",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/config/retention",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin@123",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"days\": 30}"
+            }
+          }
+        },
+        {
+          "name": "Hard-Delete Cleanup",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/cleanup",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "View All Audit Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/audit-logs",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Audit Logs CSV",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/audit-logs/export",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customer with ID Image",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/customers/usr_cust_001",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin@123",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
